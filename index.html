@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Yuki 的六个研究问题：人在他人面前如何保护自己、展示自己、说服自己。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yuki · 研究笔记">
+<meta property="og:description" content="人在他人面前如何保护自己、展示自己、说服自己。">
+<meta property="og:image" content="https://yukisuki.pages.dev/wuai.png">
+<meta property="og:url" content="https://yukisuki.pages.dev/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❄️</text></svg>">
 <title>Yuki · 研究笔记</title>
 <style>
@@ -125,8 +131,8 @@
   </ol>
 
   <section class="ask">
-    <h2>你想研究生活中的哪个领域？</h2>
-    <p class="ask-desc">匿名，一句话就行。可能被整理成选题参考，不会公开原文。</p>
+    <h2>有没有什么事，你一直想搞清楚？(｡- .•)</h2>
+    <p class="ask-desc">一句话就行，匿名。想不明白的、想明白的，都算。</p>
     <form id="ask-form">
       <textarea id="ask-input" maxlength="500" rows="3" placeholder="比如：人为什么在吵架时只想着赢……"></textarea>
       <button type="submit">提交</button>
@@ -173,7 +179,7 @@
       if (data.ok) {
         form.reset();
         localStorage.setItem('ask_last', String(Date.now()));
-        msg.textContent = '收到了，谢谢。';
+        msg.textContent = '收到了，谢谢。⎚⩊⎚´ ﾉｼﾞ';
       } else {
         msg.textContent = data.error || '没发出去，稍后再试';
       }
