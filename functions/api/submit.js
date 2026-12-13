@@ -1,3 +1,7 @@
+export async function onRequestGet() {
+  return json({ ok: true, endpoint: '/api/submit', method: 'POST' });
+}
+
 export async function onRequestPost(context) {
   const { request, env } = context;
 
