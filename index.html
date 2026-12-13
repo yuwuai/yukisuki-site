@@ -47,6 +47,23 @@
   .status.done { color: #6f8f74; }
   .note { margin: .55rem 0 0; font-size: .9rem; color: #98a1ae; }
 
+  .ask { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #1c212a; }
+  .ask h2 { font-size: 1.05rem; font-weight: 500; margin: 0 0 .4rem; }
+  .ask-desc { font-size: .85rem; color: #6b7280; margin: 0 0 1rem; }
+  #ask-input {
+    width: 100%; padding: .8rem; min-height: 5.5rem; resize: vertical;
+    background: #161a21; color: #e6e8eb; border: 1px solid #2a2f3a;
+    border-radius: .5rem; font: inherit; font-size: .95rem;
+  }
+  #ask-input:focus { outline: none; border-color: #4b5563; }
+  #ask-form button {
+    margin-top: .75rem; padding: .5rem 1.1rem; cursor: pointer;
+    background: #e6e8eb; color: #0f1115; border: 0; border-radius: 999px;
+    font: inherit; font-size: .9rem; font-weight: 500;
+  }
+  #ask-form button:disabled { opacity: .5; cursor: default; }
+  .ask-msg { font-size: .85rem; color: #8b93a1; margin: .75rem 0 0; min-height: 1.2em; }
+
   footer {
     display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center;
     margin-top: 3rem; font-size: .85rem; color: #6b7280;
@@ -107,10 +124,56 @@
     </li>
   </ol>
 
+  <section class="ask">
+    <h2>你想研究生活中的哪个领域？</h2>
+    <p class="ask-desc">匿名，一句话就行。可能被整理成选题参考，不会公开原文。</p>
+    <form id="ask-form">
+      <textarea id="ask-input" maxlength="500" rows="3" placeholder="比如：人为什么在吵架时只想着赢……"></textarea>
+      <button type="submit">提交</button>
+    </form>
+    <p id="ask-msg" class="ask-msg"></p>
+  </section>
+
   <footer>
     <span>© 2026 Yuki</span>
     <a href="https://github.com/yuwuai" target="_blank" rel="noopener">GitHub</a>
   </footer>
 </main>
+
+<script>
+  const form = document.getElementById('ask-form');
+  const input = document.getElementById('ask-input');
+  const msg = document.getElementById('ask-msg');
+  const btn = form.querySelector('button');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const content = input.value.trim();
+    if (!content) { msg.textContent = '写点什么吧'; return; }
+
+    btn.disabled = true;
+    msg.textContent = '提交中…';
+
+    try {
+      const res = await fetch('/api/submit', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ content }),
+      });
+      const data = await res.json();
+
+      if (data.ok) {
+        form.reset();
+        msg.textContent = '收到了，谢谢。';
+      } else {
+        msg.textContent = data.error || '没发出去，稍后再试';
+      }
+    } catch (err) {
+      msg.textContent = '网络问题，稍后再试';
+    } finally {
+      btn.disabled = false;
+    }
+  });
+</script>
 </body>
 </html>
