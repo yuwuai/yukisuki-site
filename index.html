@@ -1,12 +1,13 @@
+
 <!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Yuki 的六个研究问题：人在他人面前如何保护自己、展示自己、说服自己。">
+<meta name="description" content="收集：有没有什么事，你一直想搞清楚。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Yuki · 研究笔记">
-<meta property="og:description" content="人在他人面前如何保护自己、展示自己、说服自己。">
+<meta property="og:description" content="有没有什么事，你一直想搞清楚？匿名，一句话就行。">
 <meta property="og:image" content="https://yukisuki.pages.dev/wuai.png">
 <meta property="og:url" content="https://yukisuki.pages.dev/">
 <meta name="twitter:card" content="summary_large_image">
@@ -17,64 +18,57 @@
   * { box-sizing: border-box; }
   body {
     margin: 0;
+    min-height: 100vh;
     background: #0f1115;
     color: #e6e8eb;
     font: 16px/1.75 ui-sans-serif, system-ui, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
     -webkit-font-smoothing: antialiased;
+    display: flex;
+    flex-direction: column;
   }
-  main { max-width: 40rem; margin: 0 auto; padding: 4.5rem 1.5rem 5rem; }
+  main {
+    width: 100%;
+    max-width: 34rem;
+    margin: 0 auto;
+    padding: 5rem 1.5rem 3rem;
+    flex: 1;
+  }
 
   h1 { margin: 0 0 .25rem; font-size: 2.25rem; letter-spacing: -.02em; }
-  .sub { margin: 0 0 2.75rem; color: #8b93a1; }
+  .sub { margin: 0 0 2.5rem; color: #8b93a1; }
 
   .intro {
-    margin: 0 0 3.25rem;
+    margin: 0 0 2.5rem;
     padding-left: 1rem;
     border-left: 2px solid #2a2f3a;
     color: #a7afbb;
     font-size: .95rem;
   }
-  .intro p { margin: 0 0 .5rem; }
-  .intro p:last-child { margin-bottom: 0; }
+  .intro p { margin: 0; }
 
-  ol { list-style: none; margin: 0; padding: 0; }
-  li { padding: 1.6rem 0; border-top: 1px solid #1c212a; }
-  li:last-child { border-bottom: 1px solid #1c212a; }
-
-  .num {
-    display: block;
-    margin-bottom: .55rem;
-    font: 500 .72rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
-    letter-spacing: .18em;
-    color: #4b5563;
-  }
-  h2 { margin: 0 0 .55rem; font-size: 1.05rem; font-weight: 500; line-height: 1.65; }
-  .status { margin: 0; font-size: .8rem; color: #6b7280; }
-  .status.done { color: #6f8f74; }
-  .note { margin: .55rem 0 0; font-size: .9rem; color: #98a1ae; }
-
-  .ask { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #1c212a; }
-  .ask h2 { font-size: 1.05rem; font-weight: 500; margin: 0 0 .4rem; }
+  h2 { margin: 0 0 .45rem; font-size: 1.15rem; font-weight: 500; line-height: 1.6; }
   .ask-desc { font-size: .85rem; color: #6b7280; margin: 0 0 1rem; }
+
   #ask-input {
-    width: 100%; padding: .8rem; min-height: 5.5rem; resize: vertical;
+    width: 100%; padding: .85rem; min-height: 7rem; resize: vertical;
     background: #161a21; color: #e6e8eb; border: 1px solid #2a2f3a;
     border-radius: .5rem; font: inherit; font-size: .95rem;
   }
   #ask-input:focus { outline: none; border-color: #4b5563; }
   #ask-form button {
-    margin-top: .75rem; padding: .5rem 1.1rem; cursor: pointer;
+    margin-top: .85rem; padding: .55rem 1.25rem; cursor: pointer;
     background: #e6e8eb; color: #0f1115; border: 0; border-radius: 999px;
     font: inherit; font-size: .9rem; font-weight: 500;
   }
   #ask-form button:disabled { opacity: .5; cursor: default; }
-  .ask-msg { font-size: .85rem; color: #8b93a1; margin: .75rem 0 0; min-height: 1.2em; }
+  .ask-msg { font-size: .85rem; color: #8b93a1; margin: .85rem 0 0; min-height: 1.2em; }
 
   footer {
     display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center;
-    margin-top: 3rem; font-size: .85rem; color: #6b7280;
+    padding: 0 1.5rem 2.5rem; font-size: .8rem; color: #4b5563;
   }
-  a { color: #c9d1d9; text-decoration: none; border-bottom: 1px solid #2a2f3a; transition: border-color .15s; }
+  footer .inner { width: 100%; max-width: 34rem; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; }
+  a { color: #8b93a1; text-decoration: none; border-bottom: 1px solid #2a2f3a; transition: border-color .15s; }
   a:hover { border-color: #6b7280; }
 </style>
 </head>
@@ -84,67 +78,26 @@
   <p class="sub">一个在摸索中的新手。</p>
 
   <div class="intro">
-    <p>我在研究：<strong>人在他人面前如何保护自己、展示自己、说服自己。</strong></p>
-    <p>这六个问题不是从书上抄的，是从微信好友列表里长出来的——看着一个个具体的人想出来的。可能以偏概全，但都是真实的观察。</p>
+    <p>我在研究：人在他人面前如何保护自己、展示自己、说服自己。</p>
   </div>
-
-  <ol>
-    <li>
-      <span class="num">01</span>
-      <h2>一个人对他人的恶意，是如何让自己欣然接受的？</h2>
-      <p class="status">待展开</p>
-    </li>
-
-    <li>
-      <span class="num">02</span>
-      <h2>对外界的防御，构筑了一些保护自己的生活习惯</h2>
-      <p class="status done">已有结论：省力，但耗竭</p>
-      <p class="note">那个逐条引用回复的男生——按脚本走省掉了「每次重新决策」的成本，维持这套表演却要付情绪劳动。省的是决策，费的是执行。</p>
-    </li>
-
-    <li>
-      <span class="num">03</span>
-      <h2>因为对他人较浅的了解，导致贴一些标签</h2>
-      <p class="status done">已有结论：印象更新者</p>
-      <p class="note">我不是「贴标签的人」，是「印象更新者」——第一印象会被新信息修正，而且修正之后不做全盘否定。事实归事实，判断归判断。</p>
-    </li>
-
-    <li>
-      <span class="num">04</span>
-      <h2>那些生活在当下、看起来通透的人</h2>
-      <p class="status done">已有结论：通透 = 有选择权</p>
-      <p class="note">真通透的人能投入也能抽离；被形象绑住的人，连「不通透」这个选项都没有。</p>
-    </li>
-
-    <li>
-      <span class="num">05</span>
-      <h2>想维护自身「体面」的原因——伪饰的「优雅」人设</h2>
-      <p class="status">待展开</p>
-    </li>
-
-    <li>
-      <span class="num">06</span>
-      <h2>争强好胜与委屈，常常陷于开阔的困境中</h2>
-      <p class="status done">已有结论：困住人的不是环境</p>
-      <p class="note">现实里明明有很多条路，但人困于自己的认知，缺的是「看见路的眼睛」和「走路的家伙」。</p>
-    </li>
-  </ol>
 
   <section class="ask">
     <h2>有没有什么事，你一直想搞清楚？(｡- .•)</h2>
     <p class="ask-desc">一句话就行，匿名。想不明白的、想明白的，都算。</p>
     <form id="ask-form">
-      <textarea id="ask-input" maxlength="500" rows="3" placeholder="比如：人为什么在吵架时只想着赢……"></textarea>
+      <textarea id="ask-input" maxlength="500" rows="4" placeholder="比如：人为什么在吵架时只想着赢……"></textarea>
       <button type="submit">提交</button>
     </form>
     <p id="ask-msg" class="ask-msg"></p>
   </section>
+</main>
 
-  <footer>
+<footer>
+  <div class="inner">
     <span>© 2026 Yuki</span>
     <a href="https://github.com/yuwuai" target="_blank" rel="noopener">GitHub</a>
-  </footer>
-</main>
+  </div>
+</footer>
 
 <script>
   const form = document.getElementById('ask-form');
