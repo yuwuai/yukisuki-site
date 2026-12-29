@@ -55,6 +55,25 @@
   #ask-form button:disabled { opacity: .5; cursor: default; }
   .ask-msg { font-size: .85rem; color: #8b93a1; margin: .85rem 0 0; min-height: 1.2em; }
 
+  .switch {
+    display: flex; width: fit-content;
+    align-items: center; gap: .6rem;
+    margin-top: .85rem; cursor: pointer; user-select: none;
+  }
+  .switch input { display: none; }
+  .switch .slider {
+    width: 40px; height: 22px; background: #2a2f3a; border-radius: 999px;
+    position: relative; transition: background .15s; flex: none;
+  }
+  .switch .slider::after {
+    content: ""; position: absolute; top: 2px; left: 2px;
+    width: 18px; height: 18px; background: #e6e8eb; border-radius: 50%;
+    transition: transform .15s;
+  }
+  .switch input:checked + .slider { background: #4f7c5a; }
+  .switch input:checked + .slider::after { transform: translateX(18px); }
+  .switch-label { color: #8b93a1; font-size: .85rem; }
+
   footer {
     padding: 0 1.5rem 2.5rem; font-size: .8rem; color: #4b5563;
   }
@@ -76,6 +95,11 @@
     <p class="ask-desc">一句话就行，匿名。想不明白的、想明白的，都可以的。</p>
     <form id="ask-form">
       <textarea id="ask-input" maxlength="500" rows="4" placeholder="比如：人为什么在吵架时只想着赢……"></textarea>
+      <label class="switch">
+        <input type="checkbox" id="ask-public">
+        <span class="slider"></span>
+        <span class="switch-label">公开显示这个问题</span>
+      </label>
       <button type="submit">提交</button>
     </form>
     <p id="ask-msg" class="ask-msg"></p>
@@ -95,6 +119,7 @@
   const input = document.getElementById('ask-input');
   const msg = document.getElementById('ask-msg');
   const btn = form.querySelector('button');
+  const pub = document.getElementById('ask-public');
   const COOLDOWN = 60 * 1000;
 
   form.addEventListener('submit', async (e) => {
@@ -116,7 +141,7 @@
       const res = await fetch('/api/submit', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ content }),
+        body: JSON.stringify({ content, public: pub.checked }),
       });
       const data = await res.json();
 
